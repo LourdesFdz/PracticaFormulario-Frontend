@@ -1,0 +1,54 @@
+.container {
+    max-width: 600px;
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(88, 86, 145, 0.3);
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+}
+
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;  
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #efaad9;
+    margin: 0;
+}
+
+h2 {
+    color: #585691;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+label {
+    font-weight: 500;
+    color: #914b80;
+    display: block;
+    margin-top: 8px;
+}
+
+.btn {
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.alert {
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.botones {
+    text-align: center;
+    margin-top: 40px;
+    background-color: #585691;
+}

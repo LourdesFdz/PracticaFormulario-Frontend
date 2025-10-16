@@ -1,0 +1,53 @@
+<div class="container mt5 p-4 border round shadow-sm bg.light">
+    <h2 class="text-center mb-4">Formulario de Registro</h2>
+    
+    <!--Formulario principal-->
+    <form (ngSubmit)="guardar()" #formulario="ngForm">
+
+        <div class="form-group mb-3">
+            <label>Nombre(s):</label>
+            <input type="text" class="form-control" [(ngModel)]="persona.nombre" name="nombre" required> 
+        </div>
+        <div class="form-group mb-3">
+            <label>Apellido Paterno:</label>
+            <input type="text" class="form-control" [(ngModel)]="persona.apellidoPaterno" name="apellidoPaterno" required> 
+        </div>
+        <div class="form-group mb-3">
+            <label>Apellido Materno:</label>
+            <input type="text" class="form-control" [(ngModel)]="persona.apellidoMaterno" name="apellidoMaterno" required> 
+        </div>
+        <div class="form-group mb-3">
+            <label>Edad:</label>
+            <input type="number" class="form-control" [(ngModel)]="persona.edad" name="edad" required> 
+        </div>
+        <div class="form-group mb-3">
+            <label>Fecha de Nacimiento:</label>
+            <input type="date" class="form-control" [(ngModel)]="persona.fechaNacimiento" name="fechaNacimiento" required> 
+        </div>
+        <div class="form-group mb-3">
+            <label>Género:</label>
+            <label><input type="radio" [(ngModel)]="persona.genero" name="genero" value="Masculino" required>Masculino</label>
+            <label class="ms-3"><input type="radio" [(ngModel)]="persona.genero" name="genero" value="Femenino">Femenino</label>
+        </div>
+        <div class="form-group mb-3">
+            <label>Cualidades:</label>
+            <div *ngFor="let cualidad of cualidades">
+                <input type="checkbox" (change)="onCualidadChange(cualidad, $event)">{{ cualidad }}
+            </div>
+        </div>
+        <div class="botones">
+            <button type="button" class="btn btn-primary me-2" (click)="guardar()">Guardar</button>
+            <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+        </div>
+    </form>
+<!--Confirmacion-->
+<div *ngIf="confirmar" class="alert alert-warning mt-4 test-center">
+    <p>¿Son correctos tus datos?</p>
+    <button class="btn btn-success me-2" (click)="confirmarEnvio()">Confirmar</button>
+    <button class="btn btn-danger" (click)="cancelar()">Cancelar</button>
+</div>
+<!--Mensaje Final-->
+<div class="alert alert-info mt-4 text-center" *ngIf="mensaje">
+    {{ mensaje }}
+</div>
+</div>
